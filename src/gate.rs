@@ -50,9 +50,12 @@ pub(crate) fn admit(s: &PeerShared, lim: Limits, unreliable: bool, exempt: bool,
     let out = s.stack_outstanding.load(Acquire);
     if unreliable && !exempt {
         let unsent = s.stack_unsent.load(Acquire);
+        // `p` (queued for the worker, not yet in SCTP) caps memory via `lim.unreliable`,
+        // but must not count as "SCTP can't send": in a burst on one core the worker
+        // can't drain it between sends, so the cwnd check would drop healthy sends.
         let fits = |p: usize| {
             lim.unreliable == 0
-                || (out + p + len <= lim.unreliable && unsent + p + len <= UNSENT_LIMIT.max(len))
+                || (out + p + len <= lim.unreliable && unsent + len <= UNSENT_LIMIT.max(len))
         };
         if !reserve(s, len, fits) {
             s.budget_limited.store(true, Relaxed);
@@ -168,6 +171,27 @@ mod tests {
         assert_eq!(admit(&s, lim(), true, false, 700), Verdict::Dropped); // gate: 400 + 700 > 1000
         assert_eq!(admit(&s, lim(), true, true, 700), Verdict::Queued); // exempt
         assert_eq!(s.dropped.load(Relaxed), 2);
+    }
+
+    #[test]
+    fn burst_not_dropped_while_worker_lags() {
+        // one game tick: 3 x 1100 B back to back, worker hasn't drained pending_cmd yet
+        let s = PeerShared::default();
+        s.tokens.store(1 << 20, Relaxed);
+        let l = Limits { unreliable: 64 * 1024, reliable: 0, pacer: true };
+        for _ in 0..3 {
+            assert_eq!(admit(&s, l, true, false, 1100), Verdict::Queued);
+        }
+        assert_eq!(s.pending_cmd.load(Relaxed), 3300);
+        assert_eq!(s.dropped.load(Relaxed), 0);
+        // SCTP really holding unsent data (cwnd full) still drops
+        s.stack_unsent.store(2000, Relaxed);
+        assert_eq!(admit(&s, l, true, false, 1100), Verdict::Dropped);
+        // and pending_cmd still counts toward the unreliable byte limit
+        s.stack_unsent.store(0, Relaxed);
+        let tight = Limits { unreliable: 4000, ..l };
+        assert_eq!(admit(&s, tight, true, false, 1100), Verdict::Dropped);
+        assert_eq!(s.paced_drops.load(Relaxed), 0);
     }
 
     #[test]
