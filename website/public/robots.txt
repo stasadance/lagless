@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://stasadance.github.io/lagless/sitemap-index.xml

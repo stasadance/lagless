@@ -6,6 +6,7 @@ import starlight from "@astrojs/starlight";
 export default defineConfig({
     site: "https://stasadance.github.io",
     base: "/lagless",
+    trailingSlash: "always",
     integrations: [
         starlight({
             title: "lagless",
@@ -18,6 +19,15 @@ export default defineConfig({
             },
             favicon: "/favicon.svg",
             head: [
+                ...[
+                    ["property", "og:image", "https://stasadance.github.io/lagless/og.png"],
+                    ["property", "og:image:width", "1200"],
+                    ["property", "og:image:height", "630"],
+                    ["property", "og:image:alt", "lagless: ping 214 ms vs 12.6 s for classic SCTP at 5% packet loss"],
+                    ["name", "twitter:image", "https://stasadance.github.io/lagless/og.png"],
+                    ["name", "theme-color", "#1238c4"],
+                ].map(([k, v, content]) => ({ tag: "meta", attrs: { [k]: v, content } })),
+                { tag: "link", attrs: { rel: "apple-touch-icon", href: "/lagless/apple-touch-icon.png" } },
                 {
                     tag: "link",
                     attrs: {
