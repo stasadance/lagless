@@ -6,6 +6,7 @@ import starlight from "@astrojs/starlight";
 export default defineConfig({
     site: "https://stasadance.github.io",
     base: "/lagless",
+    trailingSlash: "always",
     integrations: [
         starlight({
             title: "lagless",
