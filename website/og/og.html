@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>lagless OG image</title>
+<!-- Source for public/og.png. Render at 1200x630 (deviceScaleFactor 1) with Playwright after document.fonts.ready. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1024; --ink: #7f9bff; --logo: #1238c4; --fg: #e6ebf7;
+    --dim: #8f9bb8; --rule: #1f2a4d; --bad: #ff8a73;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(rgba(127,155,255,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,155,255,0.055) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+    color: var(--fg);
+    font-family: "IBM Plex Sans", sans-serif;
+    position: relative;
+  }
+  .frame {
+    position: absolute; inset: 40px;
+    border: 1px solid var(--rule);
+  }
+  .wrap {
+    position: absolute; left: 72px; top: 64px; right: 72px; bottom: 64px;
+    display: flex; flex-direction: column;
+  }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand svg { width: 72px; height: 72px; display: block; }
+  .brand .word {
+    font-family: "Archivo", sans-serif; font-weight: 800;
+    font-size: 46px; letter-spacing: -0.02em; color: var(--fg);
+  }
+  h1 {
+    margin-top: 30px;
+    font-family: "Archivo", sans-serif; font-weight: 800;
+    font-size: 62px; line-height: 1.04; letter-spacing: -0.025em;
+    color: var(--fg);
+  }
+  h1 em { font-style: normal; color: var(--ink); }
+  .sub {
+    margin-top: 18px;
+    font-size: 26px; color: var(--dim); font-weight: 400;
+  }
+  .lanes {
+    margin-top: auto;
+    display: grid; grid-template-columns: 170px 1fr; row-gap: 14px; column-gap: 20px;
+    align-items: center;
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .lane-label { font-size: 20px; color: var(--dim); }
+  .lane-label.good { color: var(--fg); font-weight: 600; }
+  .track { display: flex; align-items: center; gap: 16px; }
+  .bar { height: 26px; border-radius: 3px; }
+  .bar.bad { width: 720px; background: var(--bad); }
+  .bar.good { width: 22px; background: var(--ink); }
+  .val { font-size: 22px; font-weight: 600; }
+  .val.bad { color: var(--bad); }
+  .val.good { color: var(--ink); }
+  .foot {
+    margin-top: 18px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "IBM Plex Mono", monospace; font-size: 17px; color: var(--dim);
+    border-top: 1px solid var(--rule); padding-top: 14px;
+  }
+  .foot .url { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1238c4"/><circle cx="18" cy="32" r="8" fill="#eef2f7"/><circle cx="46" cy="32" r="8" fill="none" stroke="#eef2f7" stroke-width="4"/><path d="M26 32h12" stroke="#eef2f7" stroke-width="4"/></svg>
+      <span class="word">lagless</span>
+    </div>
+    <h1>Same 5% loss.<br>One of these is <em>lagless.</em></h1>
+    <p class="sub">WebRTC data channels for io games. Rust core, Node.js API.</p>
+    <div class="lanes">
+      <div class="lane-label">classic SCTP</div>
+      <div class="track"><div class="bar bad"></div><span class="val bad">12.6 s</span></div>
+      <div class="lane-label good">lagless</div>
+      <div class="track"><div class="bar good"></div><span class="val good">214 ms</span></div>
+    </div>
+    <div class="foot">
+      <span>ping p50 · 200 ms RTT · 5% loss</span>
+      <span class="url">stasadance.github.io/lagless</span>
+    </div>
+  </div>
+</body>
+</html>
