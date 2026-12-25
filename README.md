@@ -198,6 +198,8 @@ branch head. Its rtc-sctp tests (215) run there: `cargo test -p rtc-sctp`.
 | 4 | `Association::transport_stats()` / `RTCPeerConnection::sctp_transport_stats()`: srtt, min RTT, cwnd, in-flight/pending/acked bytes, RACK and T3 counters |
 | 5 | `RTCPeerConnection::add_track_to_transceiver`: attach a send track to one chosen m-line (an answerer's `add_track` takes the first free one, e.g. the mic) |
 | 6 | local ICE candidates go on the first accepted m-line, not a rejected (port 0) one, so an answer that rejects leading audio m-lines still connects |
+| 7 | the DTLS ClientHello goes out as soon as ICE selects a pair, not at the next timer (up to 200 ms later) |
+| 8 | an ICE-lite agent uses a pair once its own check succeeds instead of waiting a round trip for USE-CANDIDATE, and follows the browser if it nominates another pair |
 
 ## Release
 
